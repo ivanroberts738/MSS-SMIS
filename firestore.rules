@@ -1,90 +1,12 @@
 rules_version = '2';
-
+// LOCKED. This app checks passwords in the browser and never signs in to
+// Firebase, so the database cannot tell staff from strangers. Nobody can read
+// or write until the app uses real accounts. Data is kept, and is still
+// visible to the owner in the Firebase console.
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    match /users/{userId} {
-      allow read, write: if true;
-    }
-
-    match /students/{studentId} {
-      allow read, write: if true;
-    }
-
-    match /teachers/{teacherId} {
-      allow read, write: if true;
-    }
-
-    match /teacherAssignments/{assignmentId} {
-      allow read, write: if true;
-    }
-
-    match /marks/{markId} {
-      allow read, write: if true;
-    }
-
-    match /attendance/{attendanceId} {
-      allow read, write: if true;
-    }
-
-    match /classes/{classId} {
-      allow read, write: if true;
-    }
-
-    match /subjects/{subjectId} {
-      allow read, write: if true;
-    }
-
-    match /auditLogs/{logId} {
-      allow read, write: if true;
-    }
-
-    match /exams/{examId} {
-      allow read, write: if true;
-    }
-
-    match /incidents/{incidentId} {
-      allow read, write: if true;
-    }
-
-    match /books/{bookId} {
-      allow read, write: if true;
-    }
-
-    match /inventory/{inventoryId} {
-      allow read, write: if true;
-    }
-
-    match /announcements/{announcementId} {
-      allow read, write: if true;
-    }
-
-    match /events/{eventId} {
-      allow read, write: if true;
-    }
-
-    match /documents/{documentId} {
-      allow read, write: if true;
-    }
-
-    match /notifications/{notificationId} {
-      allow read, write: if true;
-    }
-
-    match /settings/{settingId} {
-      allow read, write: if true;
-    }
-
-    match /fees/{feeId} {
-      allow read, write: if true;
-    }
-
-    match /combinations/{combId} {
-      allow read, write: if true;
-    }
-
     match /{document=**} {
-      allow read, write: if true;
+      allow read, write: if false;
     }
   }
 }

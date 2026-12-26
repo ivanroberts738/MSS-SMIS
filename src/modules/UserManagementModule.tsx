@@ -141,7 +141,7 @@ export const UserManagementModule: React.FC = () => {
                 phone: formData.phone?.trim() || '',
                 role: formData.role as Role,
                 isActive: formData.isActive ?? true,
-                password: formData.password?.trim() || 'Masaba@2026',
+                password: formData.password?.trim() || '',
                 createdAt: new Date().toISOString().split('T')[0],
                 lastLogin: 'Never',
             };
@@ -705,7 +705,7 @@ export const UserManagementModule: React.FC = () => {
                   <label className="block text-slate-400 mb-1 font-semibold">Account Access Password</label>
                   <input
                     type="text"
-                    placeholder="Masaba@2026"
+                    placeholder="At least 8 characters"
                     value={formData.password || ''}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white font-mono"

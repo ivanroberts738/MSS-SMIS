@@ -23,17 +23,21 @@ export const Register: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const { showToast } = useNotification();
   const { login } = useAuth();
   const [formData, setFormData] = useState({
-    fullName: 'Wetaka Ivan',
-    username: 'ivanroberts',
-    email: 'wivan.nk.iu@gmail.com',
-    password: 'Masaba@2026',
-    phone: '+256 772 123 456',
+    fullName: '',
+    username: '',
+    email: '',
+    password: '',
+    phone: '',
     role: 'Super Administrator' as Role,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formData.password.trim().length < 8) {
+      showToast('Choose a password of at least 8 characters.', 'error');
+      return;
+    }
     setIsSubmitting(true);
 
     const cleanUsername = formData.username.trim().toLowerCase();
@@ -59,7 +63,7 @@ export const Register: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         username: cleanUsername,
         phone: formData.phone.trim(),
         role: formData.role,
-        password: formData.password.trim() || 'Masaba@2026',
+        password: formData.password.trim(),
         isActive: true,
         createdAt: new Date().toISOString().split('T')[0],
         lastLogin: 'Active now',
@@ -172,7 +176,7 @@ export const Register: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-blue-500"
-                placeholder="Masaba@2026"
+                placeholder="At least 8 characters"
               />
             </div>
 

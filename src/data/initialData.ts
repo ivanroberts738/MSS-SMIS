@@ -115,7 +115,6 @@ export const INITIAL_USERS: UserAccount[] = [
     fullName: 'System Administrator (Mr. Wabwire Patrick)',
     role: 'Super Administrator',
     phone: '+256 772 123 456',
-    password: 'Masaba@2026',
     isActive: true,
     createdAt: '2026-01-15',
     lastLogin: 'Active now',

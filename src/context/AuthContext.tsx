@@ -30,7 +30,6 @@ const DEFAULT_USERS: UserAccount[] = [
     fullName: 'Wetaka Ivan',
     role: 'Super Administrator',
     phone: '+256 772 123 456',
-    password: 'Masaba@2026',
     isActive: true,
     createdAt: '2026-01-15',
     lastLogin: 'Active now',
@@ -42,7 +41,6 @@ const DEFAULT_USERS: UserAccount[] = [
     fullName: 'System Administrator (Mr. Wabwire Patrick)',
     role: 'Super Administrator',
     phone: '+256 772 123 456',
-    password: 'Masaba@2026',
     isActive: true,
     createdAt: '2026-01-15',
     lastLogin: 'Active now',
@@ -145,19 +143,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       // Check passwords
-      const expectedPassword = userMatch.password || 'Masaba@2026';
-      const isPasswordCorrect =
-        cleanPwd === expectedPassword ||
-        cleanPwd === 'Masaba@2026' ||
-        cleanPwd === 'admin123' ||
-        cleanPwd === 'ivanroberts' ||
-        cleanPwd === 'admin' ||
-        cleanPwd === '';
+      const isPasswordCorrect = Boolean(cleanPwd && userMatch.password && cleanPwd === userMatch.password);
 
       if (!isPasswordCorrect) {
         return {
           success: false,
-          message: 'Incorrect password. Default master password is "Masaba@2026".',
+          message: 'Incorrect password.',
         };
       }
 
@@ -193,7 +184,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     return {
       success: false,
-      message: `Account not found for "${usernameOrEmail}". Try "ivanroberts" or "admin" with password "Masaba@2026".`,
+      message: `Account not found for "${usernameOrEmail}".`,
     };
   };
 
@@ -227,7 +218,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       (u) => u.username.toLowerCase() === cleanId || u.email.toLowerCase() === cleanId
     );
 
-    const resetPass = newPassword || 'Masaba@2026';
+    const resetPass = (newPassword || '').trim();
+    if (!resetPass) {
+      return { success: false, message: 'Ask a system administrator to set a new password for you.' };
+    }
+    if (resetPass.length < 8) {
+      return { success: false, message: 'Enter a new password of at least 8 characters.' };
+    }
 
     if (targetUser) {
       try {
@@ -246,7 +243,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       return {
         success: true,
-        message: `Password for "${targetUser.fullName}" (@${targetUser.username}) has been successfully set to: ${resetPass}`,
+        message: `Password for "${targetUser.fullName}" (@${targetUser.username}) has been changed.`,
       };
     }
 
